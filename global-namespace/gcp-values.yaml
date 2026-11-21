@@ -3,7 +3,7 @@ server:
     service:
       annotations:
         # base allowlist + AWS NAT gateway egress, for replication
-        service.beta.kubernetes.io/load-balancer-source-ranges: "104.28.24.190/32,104.28.184.229/32,109.175.246.138/32,104.28.191.43/32,104.28.25.150/32,13.39.218.154/32"
+        service.beta.kubernetes.io/load-balancer-source-ranges: "104.28.24.190/32,104.28.184.229/32,109.175.246.138/32,104.28.191.43/32,104.28.25.150/32,13.38.168.76/32"
   config:
     clusterMetadata:
       enableGlobalNamespace: true

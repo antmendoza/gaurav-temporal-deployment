@@ -15,9 +15,15 @@ public class OrderWorkflowImpl implements OrderWorkflow {
 
     @Override
     public List<String> run(String orderId) {
-        return List.of(
-                activities.reserve(orderId),
-                activities.charge(orderId),
-                activities.ship(orderId));
+
+        activities.reserve(orderId);
+        Workflow.sleep(Duration.ofSeconds(10));
+
+        activities.charge(orderId);
+
+        Workflow.sleep(Duration.ofSeconds(10));
+                activities.ship(orderId);
+
+        return List.of();
     }
 }

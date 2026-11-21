@@ -34,13 +34,18 @@ resource "google_sql_database_instance" "temporal" {
   }
 }
 
+# The temporal user owns both databases and every object Temporal's schema creates, so Cloud SQL
+# can't drop either on destroy. Deleting the instance removes them anyway.
 resource "google_sql_database" "temporal" {
-  name     = "temporal"
-  instance = google_sql_database_instance.temporal.name
+  name            = "temporal"
+  instance        = google_sql_database_instance.temporal.name
+  deletion_policy = "ABANDON"
 }
 
 resource "google_sql_user" "temporal" {
   name     = "temporal"
   instance = google_sql_database_instance.temporal.name
   password = random_password.db.result
+
+  deletion_policy = "ABANDON"
 }

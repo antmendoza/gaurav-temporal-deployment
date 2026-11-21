@@ -19,6 +19,22 @@ The cluster name and failover version are persisted on a cluster's **first start
 cluster must be installed with its overlay against an **empty** database. Without the overlays,
 both deployments behave as standalone installs.
 
+## Scripts
+
+`aws.sh` and `gcp.sh` hold each environment's settings (the exports below, with this deployment's
+values as defaults) and wrap the steps:
+
+```sh
+global-namespace/aws.sh deploy    # steps 1, 3 (prints its NAT IP), 5 with the aws overlay
+global-namespace/gcp.sh deploy    # steps 2, 3, 5 with the gcp overlay
+global-namespace/aws.sh destroy   # Tear down: uninstall Temporal, wait for the LBs, terraform destroy
+global-namespace/gcp.sh destroy
+```
+
+Terraform still asks for confirmation (`yes`). `deploy` stops if the overlay still has the other
+cloud's NAT IP placeholder (step 4), and checks that the overlay was applied. Connecting the
+clusters and creating the namespace (steps 6–7) need both sides up, so they stay manual.
+
 ## Before you start
 
 - Everything in the AWS [README](../README.md) and the GCP [README](../gcp/README.md)
