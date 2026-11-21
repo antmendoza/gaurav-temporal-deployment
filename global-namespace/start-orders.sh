@@ -18,13 +18,24 @@ if [ -n "${1:-}" ]; then
 fi
 
 prefix="order-$(date +%s)"
-for i in $(seq 1 "$COUNT"); do
-  id="$prefix-$i"
-  kubectl ${context[@]+"${context[@]}"} -n temporal exec deploy/temporal-admintools -- \
-    temporal workflow start --namespace "$NAMESPACE" --task-queue "$TASK_QUEUE" \
-      --type OrderWorkflow --workflow-id "$id" --input "\"$id\"" >/dev/null
-  echo "started $id"
-done
+# One exec, all starts in parallel inside the pod.
+kubectl ${context[@]+"${context[@]}"} -n temporal exec deploy/temporal-admintools -- sh -c '
+  ns=$1 tq=$2 prefix=$3 count=$4
+  i=1
+  while [ "$i" -le "$count" ]; do
+    id="$prefix-$i"
+    (
+      if out=$(temporal workflow start --namespace "$ns" --task-queue "$tq" \
+          --type OrderWorkflow --workflow-id "$id" --input "\"$id\"" 2>&1); then
+        echo "started $id"
+      else
+        echo "failed $id: $out"
+      fi
+    ) &
+    i=$((i + 1))
+  done
+  wait
+' sh "$NAMESPACE" "$TASK_QUEUE" "$prefix" "$COUNT"
 
 echo
 echo "results: temporal workflow result --namespace $NAMESPACE --workflow-id $prefix-1"

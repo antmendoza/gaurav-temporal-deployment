@@ -5,9 +5,9 @@ import io.temporal.activity.ActivityInterface;
 @ActivityInterface
 public interface OrderActivities {
 
-  String reserve(String orderId);
+  String step_1(String orderId);
 
-  String charge(String orderId);
+  String step_2(String orderId);
 
-  String ship(String orderId);
+  String step_3(String orderId);
 }

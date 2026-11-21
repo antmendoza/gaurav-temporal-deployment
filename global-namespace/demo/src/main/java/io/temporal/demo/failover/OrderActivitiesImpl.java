@@ -3,6 +3,8 @@ package io.temporal.demo.failover;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
 import java.util.concurrent.ThreadLocalRandom;
 
 /** Each step takes about 2 s (1.5–2.5 s) and reports which cloud and pod ran it. */
@@ -17,17 +19,17 @@ public class OrderActivitiesImpl implements OrderActivities {
   }
 
   @Override
-  public String reserve(String orderId) {
+  public String step_1(String orderId) {
     return step("reserve", orderId);
   }
 
   @Override
-  public String charge(String orderId) {
+  public String step_2(String orderId) {
     return step("charge", orderId);
   }
 
   @Override
-  public String ship(String orderId) {
+  public String step_3(String orderId) {
     return step("ship", orderId);
   }
 
@@ -38,7 +40,7 @@ public class OrderActivitiesImpl implements OrderActivities {
       Thread.currentThread().interrupt();
       throw new RuntimeException(e);
     }
-    log.info("{} {} served by {}", name, orderId, servedBy);
+    log.info("{} {} {} served by {}", LocalTime.now().truncatedTo(ChronoUnit.MILLIS), name, orderId, servedBy);
     return name + ": " + servedBy;
   }
 }

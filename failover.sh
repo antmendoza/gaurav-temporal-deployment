@@ -11,3 +11,6 @@ esac
 
 kubectl -n temporal exec deploy/temporal-admintools -- \
   temporal operator namespace update --namespace replicated --active-cluster "$1"
+
+
+./print_active_replica.sh
