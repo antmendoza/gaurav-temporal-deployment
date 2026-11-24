@@ -27,7 +27,7 @@ public class OrderWorkflowImpl implements OrderWorkflow {
             String st = stringTokenizer.nextToken();
             random1 = Integer.parseInt(st);
         } catch (Exception e) {
-            random1 = (int) (Math.random() * 10) + 1;
+            random1 = Workflow.newRandom().nextInt(10) + 1;
         }
         int random = random1;
 
