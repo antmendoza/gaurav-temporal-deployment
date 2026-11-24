@@ -13,3 +13,9 @@ aws eks update-kubeconfig --name temporal-dev-antonio --region "$AWS_REGION" \
   --role-arn arn:aws:iam::238858505976:role/temporal-dev-antonio-eks-admin \
   --kubeconfig "$HOME/.kube/config-aws"
 export KUBECONFIG="$HOME/.kube/config-aws:$HOME/.kube/config-gcp"
+
+# iTerm2: "AWS" badge and an orange tab, so this pane is easy to tell apart from the GCP one.
+if [ "${TERM_PROGRAM:-}" = iTerm.app ]; then
+  printf '\e]1337;SetBadgeFormat=%s\a' "$(printf AWS | base64)"
+  printf '\e]6;1;bg;red;brightness;255\a\e]6;1;bg;green;brightness;153\a\e]6;1;bg;blue;brightness;0\a'
+fi

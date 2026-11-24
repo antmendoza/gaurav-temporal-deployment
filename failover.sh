@@ -14,3 +14,5 @@ kubectl -n temporal exec deploy/temporal-admintools -- \
 
 
 ./print_active_replica.sh
+
+./worker-logs.sh

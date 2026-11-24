@@ -5,6 +5,7 @@ import io.temporal.workflow.Workflow;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.StringTokenizer;
 
 public class OrderWorkflowImpl implements OrderWorkflow {
 
@@ -17,15 +18,36 @@ public class OrderWorkflowImpl implements OrderWorkflow {
     public List<String> run(String orderId) {
 
 
-        activities.step_1(orderId);
-        Workflow.sleep(Duration.ofSeconds(10));
+        //different duration for each order
+        int random1 = 10;
+        try {
+            StringTokenizer stringTokenizer = new StringTokenizer(orderId, "-");
+            stringTokenizer.nextToken();
+            stringTokenizer.nextToken();
+            String st = stringTokenizer.nextToken();
+            random1 = Integer.parseInt(st);
+        } catch (Exception e) {
+            random1 = (int) (Math.random() * 10) + 1;
+        }
+        int random = random1;
 
-        activities.step_2(orderId);
-        Workflow.sleep(Duration.ofSeconds(10));
 
-        activities.step_3(orderId);
-        Workflow.sleep(Duration.ofSeconds(10));
+        for (int i = 0; i < random; i++) {
+
+            activities.step_1(orderId);
+            Workflow.sleep(Duration.ofSeconds(2));
+
+            activities.step_2(orderId);
+            Workflow.sleep(Duration.ofSeconds(2));
+
+            activities.step_3(orderId);
+            Workflow.sleep(Duration.ofSeconds(2));
+
+        }
+
 
         return List.of();
     }
+
+
 }

@@ -13,3 +13,9 @@ gcloud config set project "$TF_VAR_project_id"
 KUBECONFIG="$HOME/.kube/config-gcp" gcloud container clusters get-credentials temporal-dev-antonio \
   --region europe-west1 --project "$TF_VAR_project_id"
 export KUBECONFIG="$HOME/.kube/config-gcp:$HOME/.kube/config-aws"
+
+# iTerm2: "GCP" badge and a blue tab, so this pane is easy to tell apart from the AWS one.
+if [ "${TERM_PROGRAM:-}" = iTerm.app ]; then
+  printf '\e]1337;SetBadgeFormat=%s\a' "$(printf GCP | base64)"
+  printf '\e]6;1;bg;red;brightness;66\a\e]6;1;bg;green;brightness;133\a\e]6;1;bg;blue;brightness;244\a'
+fi
