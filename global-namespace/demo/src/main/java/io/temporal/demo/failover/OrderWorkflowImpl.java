@@ -12,7 +12,8 @@ public class OrderWorkflowImpl implements OrderWorkflow {
     private final OrderActivities activities =
             Workflow.newActivityStub(
                     OrderActivities.class,
-                    ActivityOptions.newBuilder().setStartToCloseTimeout(Duration.ofSeconds(10)).build());
+                    ActivityOptions.newBuilder()
+                            .setStartToCloseTimeout(Duration.ofSeconds(5)).build());
 
     @Override
     public List<String> run(String orderId) {
@@ -32,15 +33,13 @@ public class OrderWorkflowImpl implements OrderWorkflow {
         int random = random1;
 
 
+
         for (int i = 0; i < random; i++) {
 
             activities.step_1(orderId);
             Workflow.sleep(Duration.ofSeconds(2));
 
             activities.step_2(orderId);
-            Workflow.sleep(Duration.ofSeconds(2));
-
-            activities.step_3(orderId);
             Workflow.sleep(Duration.ofSeconds(2));
 
         }

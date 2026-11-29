@@ -4,11 +4,11 @@
 #
 #   global-namespace/start-orders.sh [kube-context]
 #
-# COUNT (default 10), NAMESPACE (replicated) and TASK_QUEUE (replicated-demo) are read from the env.
+# COUNT (default 20), NAMESPACE (replicated) and TASK_QUEUE (replicated-demo) are read from the env.
 # A start sent to the passive cluster is forwarded to the active one.
 set -euo pipefail
 
-COUNT="${COUNT:-10}"
+COUNT="${COUNT:-20}"
 NAMESPACE="${NAMESPACE:-replicated}"
 TASK_QUEUE="${TASK_QUEUE:-replicated-demo}"
 

@@ -35,7 +35,7 @@ public class OrderActivitiesImpl implements OrderActivities {
 
   private String step(String name, String orderId) {
     try {
-      Thread.sleep(ThreadLocalRandom.current().nextLong(1500, 2500));
+      Thread.sleep(ThreadLocalRandom.current().nextLong(1000, 2000));
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
       throw new RuntimeException(e);
